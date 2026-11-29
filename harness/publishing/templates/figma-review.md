@@ -34,12 +34,12 @@
 위가 모두 OK면:
 
 1. 승인 시나리오를 **durable 경로**에 둔다: `harness/publishing/approvals/<feature>.scenario-draft.md`
-2. 승인 명령 실행 (scenarioHash 자동 계산):
+2. 개발자가 자기 터미널에서 승인 명령 실행 (scenarioHash 자동 계산, 승인자는 git user.name):
    ```
-   node scripts/approve.mjs <feature> --by <name> --scenarios S1,S2
+   node scripts/approve.mjs <feature> --scenarios S1,S2
    ```
    → `harness/publishing/approvals/<feature>.approved.json` 생성 (durable, Git 커밋됨)
-3. (기능 테스트 작성·통과 후) e2e 동결:
+3. (테스트 작성 후, 구현 전) 개발자가 테스트를 확인하고 동결:
    ```
    node scripts/approve.mjs <feature> --freeze
    ```

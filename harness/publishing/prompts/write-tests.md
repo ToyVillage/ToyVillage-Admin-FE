@@ -42,7 +42,7 @@
 
 ## 출력 후
 
-- `node scripts/approve.mjs <feature> --freeze`로 e2eHash·visualHash를 동결한다.
+- 동결(`node scripts/approve.mjs <feature> --freeze`)은 개발자가 자기 터미널에서 한다. AI 세션에서는 거부되므로 직접 실행하지 말고, 동결이 필요하다고 보고한다.
 - 구현이 아직 없으므로 지금 실행하면 실패하는 것이 정상이다. 통과시키려고 테스트를 느슨하게 바꾸지 않는다.
 
 ## 금지

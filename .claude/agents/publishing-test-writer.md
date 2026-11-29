@@ -1,6 +1,6 @@
 ---
 name: publishing-test-writer
-description: 퍼블리싱 하네스 ③ 테스트 담당. 승인된 시나리오와 Figma 기준 이미지만 보고 구현보다 먼저 e2e·스크린샷 테스트를 쓰고 동결한다. 구현 코드는 만들거나 읽지 않는다.
+description: 퍼블리싱 하네스 ③ 테스트 담당. 승인된 시나리오와 Figma 기준 이미지만 보고 구현보다 먼저 e2e·스크린샷 테스트를 쓴다. 동결은 개발자가 한다. 구현 코드는 만들거나 읽지 않는다.
 tools: Read, Grep, Glob, Write, Edit, Bash
 ---
 
@@ -12,6 +12,6 @@ tools: Read, Grep, Glob, Write, Edit, Bash
 4. 끝나면 아래를 보고한다.
    - 만든 파일 경로 (`tests/e2e/<feature>.spec.ts`, `tests/visual/<feature>.visual.ts`, `selector-contract.md`)
    - 시나리오 ID별 테스트 이름
-   - `approve.mjs --freeze` 출력
+   - 개발자가 실행할 동결 명령: `yarn harness:approve <feature> --freeze`
 
-`src/**`, `harness/publishing/approvals/**`, `harness/publishing/baselines/**`는 고치지 않는다.
+`src/**`, `harness/publishing/approvals/**`, `harness/publishing/baselines/**`는 고치지 않는다. `approve.mjs`는 AI 세션에서 거부되므로 실행하지 않는다.

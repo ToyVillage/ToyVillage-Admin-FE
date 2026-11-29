@@ -44,7 +44,8 @@
 개발자가 `templates/figma-review.md`를 채워 확인:
 
 - Figma frame/node 일치 / 토큰·theme 매핑(후보에 시맨틱 이름 부여) / component-map / 새 컴포넌트 후보 과다 여부 / 애매 항목 TODO / **기준 이미지가 비교할 화면·상태와 맞는지** / **시나리오 초안 승인**.
-- 승인 시나리오를 durable 경로 `harness/publishing/approvals/<feature>.scenario-draft.md`에 두고, `node scripts/approve.mjs <feature> --by <name> --scenarios S1,S2` 실행 → sentinel `harness/publishing/approvals/<feature>.approved.json` 생성(**Git 커밋됨 — clone/CI 재현 가능**). 기준 이미지가 있으면 `baselineHash`도 함께 기록된다.
+- 승인 시나리오를 durable 경로 `harness/publishing/approvals/<feature>.scenario-draft.md`에 두고, 개발자가 자기 터미널에서 `node scripts/approve.mjs <feature> --scenarios S1,S2` 실행 → sentinel `harness/publishing/approvals/<feature>.approved.json` 생성(**Git 커밋됨 — clone/CI 재현 가능**). 기준 이미지가 있으면 `baselineHash`도 함께 기록된다.
+- 승인자는 `git config user.name`으로 기록한다. `harness/api/approvers.json`에 있는 사람만 승인할 수 있고, AI 세션(`CLAUDECODE` 환경 변수)에서 실행하면 거부한다. `--by`는 없다. `--freeze`도 같다.
 - **승인된 시나리오와 기준 이미지는 동결(frozen)** — 이후 재작성/재도출 금지.
 
 **Sentinel 유효성 계약 (gate-check.mjs가 검사, `approvals/`에서 읽음):**
@@ -68,7 +69,7 @@
 - 기능 테스트(`requires_functional_test: true`): 승인 시나리오를 `tests/e2e/<feature>.spec.ts`로 **변환만**(재도출 금지).
 - 스크린샷 테스트(기준 이미지가 있을 때): 기준 이미지마다 같은 크기·같은 상태의 화면을 캡처해 비교하는 `tests/visual/<feature>.visual.ts`를 쓴다.
 - 문구로 찾을 수 없는 요소에 testid가 필요하면 `harness/artifacts/publishing/<feature>.selector-contract.md`에 적어 구현 담당에게 넘긴다.
-- 작성 후 `node scripts/approve.mjs <feature> --freeze`로 e2eHash·visualHash 동결.
+- 작성 후 테스트 담당은 멈추고 개발자에게 넘긴다. 개발자가 테스트를 확인하고 자기 터미널에서 `node scripts/approve.mjs <feature> --freeze`로 e2eHash·visualHash를 동결한다(AI 세션에서는 거부된다).
 
 ### ④ 구현 (구현 담당)
 
