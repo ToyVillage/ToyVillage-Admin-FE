@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-// 이 환경 변수가 있으면 AI 세션 안에서 실행된 것으로 보고 승인을 거부한다.
+// 이 환경 변수가 설정돼 있으면(빈 문자열 포함) AI 세션 안에서 실행된 것으로 보고 승인을 거부한다.
 const aiSessionEnvNames = ['CLAUDECODE']
 
 export function readGitUserName(root) {
@@ -30,7 +30,7 @@ export function resolveApprover({
   env = process.env,
   gitUserName = readGitUserName(root),
 }) {
-  const aiSession = aiSessionEnvNames.find((name) => env[name])
+  const aiSession = aiSessionEnvNames.find((name) => env[name] !== undefined)
   if (aiSession) {
     throw new Error(
       `AI 세션(${aiSession})에서는 승인할 수 없음 — 개발자가 직접 터미널에서 실행`,

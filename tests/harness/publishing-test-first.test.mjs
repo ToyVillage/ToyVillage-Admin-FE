@@ -254,6 +254,11 @@ test('AI 세션에서는 승인과 동결을 모두 거부한다', (t) => {
   )
   assert.equal(approve.status, 1)
   assert.match(approve.stderr, /AI 세션\(CLAUDECODE\)/)
+  const emptyValue = run(root, 'approve.mjs', ['demo', '--scenarios', 'S1'], {
+    CLAUDECODE: '',
+  })
+  assert.equal(emptyValue.status, 1)
+  assert.match(emptyValue.stderr, /AI 세션\(CLAUDECODE\)/)
 
   assert.equal(
     run(root, 'approve.mjs', ['demo', '--scenarios', 'S1']).status,
