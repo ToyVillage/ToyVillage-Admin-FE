@@ -13,8 +13,6 @@ import {
   copyRequired,
   parseOption,
   parseTaskSpec,
-  readApprovers,
-  readGitUserName,
   readHeadCommit,
   readJson,
   repositoryRoot,
@@ -33,36 +31,11 @@ import {
   readContract,
   readKnownDiffs,
 } from './check-api-swagger.mjs'
+import { resolveApprover } from './approver.mjs'
 import {
   validateRealFixtureSource,
   validateRealTestSource,
 } from './validate-real-api-source.mjs'
-
-// 이 환경 변수가 있으면 AI 세션 안에서 실행된 것으로 보고 승인을 거부한다.
-const aiSessionEnvNames = ['CLAUDECODE']
-
-// 승인은 개발자가 자기 터미널에서 직접 한다. 승인자는 git 사용자 이름이고 승인자 목록에 있어야 한다.
-export function resolveApprover({
-  root,
-  env = process.env,
-  gitUserName = readGitUserName(root),
-}) {
-  const aiSession = aiSessionEnvNames.find((name) => env[name])
-  if (aiSession) {
-    throw new Error(
-      `AI 세션(${aiSession})에서는 승인할 수 없음 — 개발자가 직접 터미널에서 실행`,
-    )
-  }
-  if (!gitUserName) {
-    throw new Error('git user.name 없음 — git config user.name 설정 필요')
-  }
-  if (!readApprovers(root).includes(gitUserName)) {
-    throw new Error(
-      `승인자 목록(harness/api/approvers.json)에 없는 git 사용자: ${gitUserName}`,
-    )
-  }
-  return gitUserName
-}
 
 // 재승인해도 테스트 동결 기록은 유지한다. 테스트가 바뀌었으면 게이트가 해시 불일치로 다시 --freeze 를 요구한다.
 const frozenKeys = [
