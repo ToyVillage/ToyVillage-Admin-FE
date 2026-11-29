@@ -78,7 +78,7 @@ harness/
   - 기준 이미지: 승인 때 있었으면 기록되고, 이후 바뀌거나 승인 뒤 새로 생기면 실패한다.
   - e2e·스크린샷 테스트: ③에서 동결(`--freeze`)한 뒤에만 해시가 생기고, 그 뒤 바뀌면 실패한다. 동결 전에는 해시가 없다.
 - 테스트가 동결되기 전에는 구현 단계 게이트(`--stage implement`)를 통과하지 못한다.
-- 승인과 동결은 개발자가 직접 한다. 승인자는 git user.name으로 기록하고 `harness/api/approvers.json`에 있는 사람만 가능하며, AI 세션에서는 거부한다.
+- 승인과 동결은 개발자가 직접 한다. 승인자는 git user.name으로 기록하고 `harness/api/approvers.json`에 있는 사람만 가능하며, `CLAUDECODE` 환경 변수가 설정된 세션에서 실행하면 거부한다.
 - `requires_functional_test: false`도 퍼블리싱 승인 sentinel은 필요하다.
 - 테스트나 승인 파일을 수정해 실패를 숨기지 않는다.
 - 퍼블리싱 요청에서 명세에 없는 실제 API를 임의로 연결하지 않는다.
