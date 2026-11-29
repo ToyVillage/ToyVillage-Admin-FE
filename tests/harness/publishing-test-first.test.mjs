@@ -5,6 +5,7 @@ import {
   copyFileSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -285,4 +286,17 @@ test('승인자 목록에 없는 git 사용자는 승인과 동결을 거부한�
   assert.equal(freeze.status, 1)
   assert.equal(sentinel(root).approvedBy, 'dev')
   assert.equal(sentinel(root).e2eHash, null)
+})
+
+test('저장소의 퍼블리싱 승인 기록은 모두 승인자 목록의 git 사용자다', () => {
+  const approvers = JSON.parse(
+    readFileSync(join(repoRoot, 'harness/api/approvers.json'), 'utf8'),
+  )
+  const dir = join(repoRoot, 'harness/publishing/approvals')
+  for (const name of readdirSync(dir).filter((f) =>
+    f.endsWith('.approved.json'),
+  )) {
+    const { approvedBy } = JSON.parse(readFileSync(join(dir, name), 'utf8'))
+    assert.ok(approvers.includes(approvedBy), `${name}: ${approvedBy}`)
+  }
 })
