@@ -17,7 +17,12 @@ import { fileURLToPath } from 'node:url'
 // 실제 승인 기록을 건드리지 않도록 스크립트를 임시 저장소로 복사해 실행한다.
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
-const scripts = ['gate-check.mjs', 'approve.mjs', 'publishing-lib.mjs']
+const scripts = [
+  'gate-check.mjs',
+  'approve.mjs',
+  'approver.mjs',
+  'publishing-lib.mjs',
+]
 
 function makeRepo({ functional = true } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'publishing-harness-'))
@@ -39,13 +44,24 @@ function makeRepo({ functional = true } = {}) {
     join(root, 'harness/publishing/approvals/demo.scenario-draft.md'),
     '# S1: 목록이 보인다\n',
   )
+  // 승인자는 git user.name 이고 승인자 목록에 있어야 한다.
+  mkdirSync(join(root, 'harness/api'), { recursive: true })
+  writeFileSync(join(root, 'harness/api/approvers.json'), '["dev"]\n')
+  spawnSync('git', ['init', '-q', root])
+  setGitUser(root, 'dev')
   return root
 }
 
-function run(root, script, args) {
-  const env = { ...process.env }
+function setGitUser(root, name) {
+  spawnSync('git', ['-C', root, 'config', 'user.name', name])
+}
+
+// 테스트는 AI 세션 안에서도 돌기 때문에 AI 세션 표시를 지우고, 필요한 테스트만 extraEnv 로 다시 넣는다.
+function run(root, script, args, extraEnv = {}) {
+  const env = { ...process.env, ...extraEnv }
   delete env.NODE_TEST_CONTEXT
   delete env.NODE_OPTIONS
+  if (!('CLAUDECODE' in extraEnv)) delete env.CLAUDECODE
   return spawnSync(process.execPath, [join(root, 'scripts', script), ...args], {
     cwd: root,
     encoding: 'utf8',
@@ -72,8 +88,7 @@ test('구현 게이트는 e2e 가 동결되기 전에는 막는다', (t) => {
   const root = makeRepo()
   t.after(() => rmSync(root, { recursive: true, force: true }))
   assert.equal(
-    run(root, 'approve.mjs', ['demo', '--by', 'dev', '--scenarios', 'S1'])
-      .status,
+    run(root, 'approve.mjs', ['demo', '--scenarios', 'S1']).status,
     0,
   )
 
@@ -94,7 +109,7 @@ test('기준 이미지는 승인 때 해시로 묶이고 바뀌면 게이트가 
   const root = makeRepo()
   t.after(() => rmSync(root, { recursive: true, force: true }))
   addBaseline(root)
-  run(root, 'approve.mjs', ['demo', '--by', 'dev', '--scenarios', 'S1'])
+  run(root, 'approve.mjs', ['demo', '--scenarios', 'S1'])
   assert.match(sentinel(root).baselineHash, /^[0-9a-f]{64}$/)
   assert.equal(run(root, 'gate-check.mjs', ['demo']).status, 0)
 
@@ -107,7 +122,7 @@ test('기준 이미지는 승인 때 해시로 묶이고 바뀌면 게이트가 
 test('승인 뒤 추가된 기준 이미지는 재승인 전까지 막는다', (t) => {
   const root = makeRepo()
   t.after(() => rmSync(root, { recursive: true, force: true }))
-  run(root, 'approve.mjs', ['demo', '--by', 'dev', '--scenarios', 'S1'])
+  run(root, 'approve.mjs', ['demo', '--scenarios', 'S1'])
   addBaseline(root)
 
   const result = run(root, 'gate-check.mjs', ['demo'])
@@ -119,7 +134,7 @@ test('기준 이미지가 있으면 스크린샷 테스트까지 동결해야 �
   const root = makeRepo()
   t.after(() => rmSync(root, { recursive: true, force: true }))
   addBaseline(root)
-  run(root, 'approve.mjs', ['demo', '--by', 'dev', '--scenarios', 'S1'])
+  run(root, 'approve.mjs', ['demo', '--scenarios', 'S1'])
   writeFileSync(join(root, 'tests/e2e/demo.spec.ts'), '// S1\n')
 
   const noVisual = run(root, 'approve.mjs', ['demo', '--freeze'])
@@ -143,7 +158,7 @@ test('기준 이미지가 있으면 스크린샷 테스트까지 동결해야 �
 test('정적 feature 는 기준 이미지가 없으면 동결 없이 구현 게이트를 통과한다', (t) => {
   const root = makeRepo({ functional: false })
   t.after(() => rmSync(root, { recursive: true, force: true }))
-  run(root, 'approve.mjs', ['demo', '--by', 'dev'])
+  run(root, 'approve.mjs', ['demo'])
 
   assert.equal(
     run(root, 'gate-check.mjs', ['demo', '--stage', 'implement']).status,
@@ -158,7 +173,7 @@ test('정적 feature 도 동결한 e2e 가 바뀌면 게이트가 막는다', (t
   const root = makeRepo({ functional: false })
   t.after(() => rmSync(root, { recursive: true, force: true }))
   addBaseline(root)
-  run(root, 'approve.mjs', ['demo', '--by', 'dev'])
+  run(root, 'approve.mjs', ['demo'])
   writeFileSync(join(root, 'tests/e2e/demo.spec.ts'), '// S1\n')
   writeFileSync(join(root, 'tests/visual/demo.visual.ts'), '// list\n')
   assert.equal(run(root, 'approve.mjs', ['demo', '--freeze']).status, 0)
@@ -173,7 +188,7 @@ test('정적 feature 도 동결한 e2e 가 바뀌면 게이트가 막는다', (t
 test('정적 feature 라도 동결하지 않은 e2e 가 있으면 구현 게이트가 막는다', (t) => {
   const root = makeRepo({ functional: false })
   t.after(() => rmSync(root, { recursive: true, force: true }))
-  run(root, 'approve.mjs', ['demo', '--by', 'dev'])
+  run(root, 'approve.mjs', ['demo'])
   writeFileSync(join(root, 'tests/e2e/demo.spec.ts'), '// S1\n')
 
   const blocked = run(root, 'gate-check.mjs', ['demo', '--stage', 'implement'])
@@ -196,4 +211,78 @@ test('기존 notice-list 는 구현 게이트도 그대로 통과한다', () => 
     { cwd: repoRoot, encoding: 'utf8', env },
   )
   assert.equal(result.status, 0, result.stdout)
+})
+
+test('승인자는 --by 대신 git 사용자로 기록된다', (t) => {
+  const root = makeRepo()
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  assert.equal(
+    run(root, 'approve.mjs', ['demo', '--scenarios', 'S1']).status,
+    0,
+  )
+  assert.equal(sentinel(root).approvedBy, 'dev')
+
+  writeFileSync(join(root, 'tests/e2e/demo.spec.ts'), '// S1\n')
+  assert.equal(run(root, 'approve.mjs', ['demo', '--freeze']).status, 0)
+  assert.equal(sentinel(root).frozenBy, 'dev')
+})
+
+test('--by 를 넘기면 승인을 거부한다', (t) => {
+  const root = makeRepo()
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const result = run(root, 'approve.mjs', [
+    'demo',
+    '--by',
+    'dev',
+    '--scenarios',
+    'S1',
+  ])
+  assert.equal(result.status, 1)
+  assert.match(result.stderr, /--by는 없어짐/)
+})
+
+test('AI 세션에서는 승인과 동결을 모두 거부한다', (t) => {
+  const root = makeRepo()
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  const aiSession = { CLAUDECODE: '1' }
+  const approve = run(
+    root,
+    'approve.mjs',
+    ['demo', '--scenarios', 'S1'],
+    aiSession,
+  )
+  assert.equal(approve.status, 1)
+  assert.match(approve.stderr, /AI 세션\(CLAUDECODE\)/)
+
+  assert.equal(
+    run(root, 'approve.mjs', ['demo', '--scenarios', 'S1']).status,
+    0,
+  )
+  writeFileSync(join(root, 'tests/e2e/demo.spec.ts'), '// S1\n')
+  const freeze = run(root, 'approve.mjs', ['demo', '--freeze'], aiSession)
+  assert.equal(freeze.status, 1)
+  assert.match(freeze.stderr, /AI 세션\(CLAUDECODE\)/)
+  assert.equal(sentinel(root).e2eHash, null)
+})
+
+test('승인자 목록에 없는 git 사용자는 승인과 동결을 거부한다', (t) => {
+  const root = makeRepo()
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  assert.equal(
+    run(root, 'approve.mjs', ['demo', '--scenarios', 'S1']).status,
+    0,
+  )
+  writeFileSync(join(root, 'tests/e2e/demo.spec.ts'), '// S1\n')
+
+  setGitUser(root, 'stranger')
+  const approve = run(root, 'approve.mjs', ['demo', '--scenarios', 'S1'])
+  assert.equal(approve.status, 1)
+  assert.match(
+    approve.stderr,
+    /승인자 목록\(harness\/api\/approvers\.json\)에 없는 git 사용자: stranger/,
+  )
+  const freeze = run(root, 'approve.mjs', ['demo', '--freeze'])
+  assert.equal(freeze.status, 1)
+  assert.equal(sentinel(root).approvedBy, 'dev')
+  assert.equal(sentinel(root).e2eHash, null)
 })
