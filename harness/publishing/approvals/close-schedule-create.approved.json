@@ -1,7 +1,7 @@
 {
   "feature": "close-schedule-create",
   "approvedAt": "2026-09-17T14:07:41.444Z",
-  "approvedBy": "claude (yunho09 위임)",
+  "approvedBy": "yunho09",
   "scenarioIds": [
     "S1",
     "S2",

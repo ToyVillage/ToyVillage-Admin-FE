@@ -10,6 +10,9 @@ import {
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+// 승인자 확인은 퍼블리싱 하네스와 함께 쓴다.
+export { approversPath, readApprovers, readGitUserName } from './approver.mjs'
+
 export const repositoryRoot = resolve(
   dirname(fileURLToPath(import.meta.url)),
   '..',
@@ -68,22 +71,8 @@ export function runGit(
   return okStatuses.includes(result.status) ? result.stdout : null
 }
 
-export function readGitUserName(root) {
-  return runGit(root, ['config', 'user.name'])?.trim() ?? ''
-}
-
 export function readHeadCommit(root) {
   return runGit(root, ['rev-parse', 'HEAD'])?.trim() ?? null
-}
-
-export function approversPath(root) {
-  return join(root, 'harness', 'api', 'approvers.json')
-}
-
-export function readApprovers(root) {
-  const path = approversPath(root)
-  if (!existsSync(path)) throw new Error(`승인자 목록 없음: ${path}`)
-  return readJson(path)
 }
 
 export function parseOption(args, name) {

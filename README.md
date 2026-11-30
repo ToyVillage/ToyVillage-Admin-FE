@@ -12,7 +12,7 @@ React + TypeScript + Vite + Emotion + TanStack Query + Zustand + React Router, F
 - 계약/규칙: `harness/publishing/design-rules.md`, `harness/publishing/design-input-contract.md`, `harness/no-progress.md`
 - 입력: `harness/publishing/specs/<feature>.spec.md` (템플릿: `harness/publishing/templates/behavioral-spec.md`)
 - 스크립트: `scripts/map-tokens.mjs`(의미 토큰/direct CSS 값 분리, 읽기전용), `check-style-policy.mjs`(구현값 토큰화 차단), `verify.mjs`, `gate-check.mjs`(승인 게이트), `loop-guard.mjs`(N=3+무진전), `run-scenarios.mjs`(= `verify:e2e`), `approve.mjs`(승인/freeze)
-- 명령: `yarn harness:map-tokens <f>`, `yarn harness:approve <f> --by <name> --scenarios S1,S2`, `yarn harness:gate <f>`, `yarn verify`, `yarn verify:e2e <f>`
+- 명령: `yarn harness:map-tokens <f>`, `yarn harness:approve <f> --scenarios S1,S2`(개발자가 직접, 승인자는 git user.name), `yarn harness:gate <f>`, `yarn verify`, `yarn verify:e2e <f>`
 - 승인 기록: `harness/publishing/approvals/<f>.approved.json` + `.scenario-draft.md` (**커밋됨** → clone/CI 재현). 승인 후 시나리오/e2e 변경 시 해시 불일치로 게이트 STOP.
 - 승인 게이트는 퍼블리싱과 e2e 명령 진입 시 스크립트가 검사한다. 현재 package.json에는 hook 설치 명령이 없다.
 
