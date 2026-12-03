@@ -12,4 +12,6 @@ tools: Read, Grep, Glob, Write, Edit, Bash
 4. 작업 대상 feature와, 실패 수정이면 실패 출력·차이 이미지 경로를 호출한 쪽이 알려 준다.
 5. 끝나면 바꾼 파일 목록과 `yarn verify` 결과를 보고한다.
 
+순수 로직 파일(`model/`·`lib/`의 `.ts`)을 만들거나 바꾸면 `harness/shared/unit-test.md`에 따라 소스 옆 `.test.ts` 단위 테스트를 함께 쓴다. 이미 있는 기대값은 바꾸지 말고, 바꿔야 한다고 판단되면 근거와 함께 보고한다.
+
 `tests/**`, `harness/publishing/approvals/**`, `harness/publishing/baselines/**`는 고치지 않는다. 테스트가 잘못됐다고 판단되면 고치지 말고 근거와 함께 보고한다.
