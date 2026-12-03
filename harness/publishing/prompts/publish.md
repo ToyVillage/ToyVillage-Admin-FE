@@ -25,7 +25,7 @@
 - FSD 배치: `src/{app,pages,features,entities,shared}` — import 방향은 `eslint.config.js`가 강제(=`yarn lint` 통과로 확인).
 - **승인 없이 새 shared 컴포넌트 생성/기존 컴포넌트 API 변경 금지.**
 - **테스트를 고치지 않는다.** `tests/**`, 기준 이미지, 승인 시나리오, 승인 기록은 ③에서 동결됐다.
-- 순수 로직 파일의 단위 테스트(소스 옆 `.test.ts`)는 구현 담당이 구현과 함께 쓴다. 기존 기대값은 바꾸지 않는다(`../../shared/unit-test.md`).
+- 순수 로직 파일의 단위 테스트(소스 옆 `.test.ts`)는 구현 담당이 구현과 함께 쓴다. 기존 기대값은 개발자 승인 없이 바꾸지 않는다(`../../shared/unit-test.md`).
 
 ## 출력 후
 
