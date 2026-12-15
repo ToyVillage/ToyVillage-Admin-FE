@@ -1,13 +1,4 @@
 export {
-  closeScheduleStorageKey,
-  createMockCloseSchedule,
-  deleteMockCloseSchedule,
-  getMockCloseSchedule,
-  getMockCloseSchedules,
-  mockCloseSchedules,
-  updateMockCloseSchedule,
-} from './model/mock'
-export {
   createCloseSchedule,
   deleteCloseSchedule,
   getCloseSchedules,

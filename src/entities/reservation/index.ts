@@ -6,20 +6,7 @@ export type {
   GrantAccessInput,
   RemoveAccessInput,
 } from './model/types'
-export {
-  mockReservations,
-  mockStaff,
-  reservationStatusLabel,
-  reservationStatuses,
-  reservationAccessStorageKey,
-  getMockReservations,
-  getMockReservation,
-  getMockReservationDetail,
-  getMockReservationAccess,
-  getMockStaff,
-  grantMockReservationAccess,
-  removeMockReservationAccess,
-} from './model/mock'
+export { reservationStatusLabel, reservationStatuses } from './model/mock'
 export {
   getReservation,
   isReservationNotFoundError,

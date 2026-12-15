@@ -1,10 +1,4 @@
 export {
-  getDefaultOperatingHours,
-  getMockOperatingHours,
-  operatingHoursStorageKey,
-  updateMockOperatingHours,
-} from './model/mock'
-export {
   createOperatingHours,
   getOperatingHoursByDate,
   updateOperatingHours,
