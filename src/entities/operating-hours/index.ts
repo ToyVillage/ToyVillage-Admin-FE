@@ -7,7 +7,6 @@ export {
 export type {
   OpenTimeCreateRequest,
   OpenTimeCreateResponse,
-  OpenTimeQueryByDateErrorResponse,
   OpenTimeQueryByDateRequest,
   OpenTimeQueryByDateResponse,
   OpenTimeQueryByDateResponseItem,

@@ -7,8 +7,8 @@ import type {
   WorkLogFormZone,
 } from '@/entities/work-log'
 
-export const formNameErrorMessage = '양식명을 입력해주세요!'
-export const questionErrorMessage = '해당 항목을 입력해주세요!'
+const formNameErrorMessage = '양식명을 입력해주세요!'
+const questionErrorMessage = '해당 항목을 입력해주세요!'
 
 // 선택지를 갖는 유형. 나머지는 밑줄 한 줄(placeholder `텍스트`)만 보여준다.
 const optionTypes: WorkLogFormEditorType[] = ['CHOICE', 'CHECKBOX']
@@ -27,7 +27,7 @@ export function createDraftQuestion(): WorkLogFormDraftQuestion {
   }
 }
 
-export function createDraftOption(isEtc: boolean): WorkLogFormDraftOption {
+function createDraftOption(isEtc: boolean): WorkLogFormDraftOption {
   return { id: crypto.randomUUID(), value: '', isEtc }
 }
 
@@ -40,7 +40,7 @@ export function createEmptyDraft(): WorkLogFormDraft {
   }
 }
 
-export function createZone(label: string, persisted: boolean): WorkLogFormZone {
+function createZone(label: string, persisted: boolean): WorkLogFormZone {
   return { id: crypto.randomUUID(), label, persisted }
 }
 
@@ -98,7 +98,7 @@ export function hasDraftErrors(errors: WorkLogFormDraftErrors): boolean {
   )
 }
 
-export function isQuestionInvalid(question: WorkLogFormDraftQuestion): boolean {
+function isQuestionInvalid(question: WorkLogFormDraftQuestion): boolean {
   if (!question.label.trim()) return true
   if (question.type === null) return true
   if (!hasOptions(question.type)) return false
@@ -110,7 +110,7 @@ export function isQuestionInvalid(question: WorkLogFormDraftQuestion): boolean {
 
 // 한 번에 만들 수 있는 구역 수. 자릿수 제한이 없어 큰 값을 넣으면 화면이 멈추므로 상한을 둔다.
 // Figma 예시는 1~24 이고, 칩 목록이 한눈에 들어오는 범위를 넘지 않게 잡았다.
-export const maxAutoZoneCount = 100
+const maxAutoZoneCount = 100
 
 // 자동 생성 — 접두 + 시작~끝 범위. 접두 `없음` 은 숫자만 만든다(Figma 1:5438).
 export function buildAutoZoneLabels(

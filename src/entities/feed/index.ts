@@ -27,7 +27,6 @@ export {
 export {
   deleteFeed,
   updateFeed,
-  type FeedDeleteInput,
   type FeedUpdateInput,
 } from './api/feedMutations'
 export {
@@ -36,10 +35,8 @@ export {
   getFloorFeedHistory,
   getFloorFeeds,
   updateFloorFeed,
-  type FloorFeedUpdateInput,
 } from './api/feedFloorApi'
 export type {
-  AnimalTaxonomic,
   FeedLogMessageResponse,
   FeedLogUpdateRequest,
   FeedQueryAllRequest,

@@ -8,10 +8,8 @@ export const animalTaxonomics = [
   'BIRDS',
   'FISH',
 ] as const
-export type AnimalTaxonomic = (typeof animalTaxonomics)[number]
-
 /** `GET /feed-log/admin` 의 배열 항목 */
-export interface FeedLogListItemResponse {
+interface FeedLogListItemResponse {
   feedLogId: number
   /** 급여자명 */
   staffName: string
@@ -56,7 +54,7 @@ export interface FeedLogAdminDetailResponse {
 }
 
 /** `GET /feed-log/admin/history/{animalManageId}` 의 배열 항목 */
-export interface FeedLogHistoryItemResponse {
+interface FeedLogHistoryItemResponse {
   feedLogId: number
   /** 급여자명 */
   staffName: string
@@ -155,7 +153,7 @@ export interface FifthFloorFeedLogUpdateRequest {
 }
 
 /** `GET /feed-log/fifth-floor/admin/history/{animalManageId}` 의 배열 항목 */
-export interface FifthFloorFeedLogHistoryItemResponse {
+interface FifthFloorFeedLogHistoryItemResponse {
   feedLogId: number
   staffName: string
   feedType: string

@@ -2,7 +2,7 @@ import { api } from '@/shared/api/axios'
 import type { ReservationCreateRequest } from './createReservation'
 
 // RESERVATION_ADMIN_UPDATE 요청 바디는 생성과 동일(전체 필드 재전송).
-export type ReservationUpdateRequest = ReservationCreateRequest
+type ReservationUpdateRequest = ReservationCreateRequest
 
 export interface ReservationUpdateResponse {
   message: string

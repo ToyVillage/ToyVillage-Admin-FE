@@ -25,7 +25,7 @@ export function fileTypeIcon(fileName: string): string {
   return fileTypeIcons.etc
 }
 
-export type AttachmentPreviewKind = 'image' | 'pdf'
+type AttachmentPreviewKind = 'image' | 'pdf'
 
 // 미리보기 모달로 열 수 있는 형식. 그 밖의 형식은 null 이고 바로 내려받는다.
 export function previewKind(fileName: string): AttachmentPreviewKind | null {

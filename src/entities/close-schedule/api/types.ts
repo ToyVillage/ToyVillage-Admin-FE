@@ -64,9 +64,3 @@ export interface CloseDateQueryAllErrorResponse {
 export interface CloseDateQueryByDateRequest {
   date: string
 }
-
-export type CloseDateQueryByDateResponseItem = CloseDateQueryAllResponseItem
-
-export type CloseDateQueryByDateResponse = CloseDateQueryByDateResponseItem[]
-
-export type CloseDateQueryByDateErrorResponse = CloseDateQueryAllErrorResponse

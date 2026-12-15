@@ -36,14 +36,10 @@ export interface TeamQueryAllResponseItem {
   teamMemberCount: number
 }
 
-export type TeamQueryAllResponse = TeamQueryAllResponseItem[]
-
 export interface TeamMemberQueryResponseItem {
   id: number
   name: string
 }
-
-export type TeamMemberQueryResponse = TeamMemberQueryResponseItem[]
 
 export interface TeamCreateRequest {
   name: string
@@ -61,11 +57,4 @@ export interface TeamJoinRequest {
 /** 팀 생성·수정·삭제·배정·해제가 모두 같은 형태로 응답한다. */
 export interface TeamMessageResponse {
   message: string
-}
-
-export interface TeamErrorResponse {
-  message: string
-  status: number
-  timestamp: string
-  description: string
 }

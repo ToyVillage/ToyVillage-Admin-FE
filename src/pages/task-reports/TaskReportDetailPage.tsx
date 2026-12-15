@@ -17,7 +17,7 @@ import { AttachmentList, BackLink, Toast } from '@/shared/ui'
 import { TaskReportDetailSkeleton } from './ui/TaskReportDetailSkeleton'
 
 // 업무지시 상세에서 보고 줄을 눌러 들어오면 그 경로를 이동 state 로 받는다.
-export interface TaskReportDetailLocationState {
+interface TaskReportDetailLocationState {
   returnTo?: string
 }
 

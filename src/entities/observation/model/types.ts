@@ -22,7 +22,7 @@ export interface Observation extends ObservationListItem {
 }
 
 /** 유지한 기존 첨부는 `fileKey` 를, 새 첨부는 업로드할 `file` 을 갖는다. */
-export interface ObservationAttachmentInput {
+interface ObservationAttachmentInput {
   fileName: string
   fileKey?: string
   file?: File

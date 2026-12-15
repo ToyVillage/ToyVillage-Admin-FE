@@ -29,7 +29,7 @@ export const workLogServerQuestionTypes = [
 export type WorkLogServerQuestionType =
   (typeof workLogServerQuestionTypes)[number]
 
-export interface WorkLogAnswerOptionResponse {
+interface WorkLogAnswerOptionResponse {
   optionId: number
   number: number
   content: string
@@ -38,7 +38,7 @@ export interface WorkLogAnswerOptionResponse {
   etcText: string | null
 }
 
-export interface WorkLogAnswerFileResponse {
+interface WorkLogAnswerFileResponse {
   fileName: string
   fileKey: string
 }
@@ -81,19 +81,19 @@ export interface WorkLogTemplateListItemResponse {
   createdAt: string
 }
 
-export interface WorkLogTemplateSectionResponse {
+interface WorkLogTemplateSectionResponse {
   sectionId: number
   sectionName: string
 }
 
-export interface WorkLogTemplateOptionResponse {
+interface WorkLogTemplateOptionResponse {
   optionId: number
   number: number
   content: string
   etcOption: boolean
 }
 
-export interface WorkLogTemplateQuestionResponse {
+interface WorkLogTemplateQuestionResponse {
   questionId: number
   question: string
   questionType: string
@@ -125,7 +125,7 @@ export interface WorkLogTemplateCreateQuestion {
   options: WorkLogTemplateCreateOption[]
 }
 
-export interface WorkLogTemplateCreateOption {
+interface WorkLogTemplateCreateOption {
   content: string
   etcOption: boolean
 }

@@ -23,14 +23,7 @@ export function readIsoDateParam(
     : toIsoDate(todayCalendarDate())
 }
 
-export function readKeywordParam(
-  params: URLSearchParams,
-  key = 'keyword',
-): string {
-  return params.get(key)?.trim() ?? ''
-}
-
-export function isCalendarIsoDate(value: string): boolean {
+function isCalendarIsoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
 
   const [year, month, day] = value.split('-').map(Number)

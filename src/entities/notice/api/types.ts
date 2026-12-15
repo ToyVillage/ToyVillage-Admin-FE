@@ -54,7 +54,7 @@ export interface NoticeDeleteErrorResponse {
   description: string
 }
 
-export interface NoticeTeamResponse {
+interface NoticeTeamResponse {
   id: number
   name: string
 }
@@ -66,23 +66,11 @@ export interface NoticeQueryAllResponseItem {
   createdAt: string
 }
 
-export interface NoticeQueryAllResponse {
-  notices: NoticeQueryAllResponseItem[]
-  totalPageSize: number
-}
-
-export interface NoticeQueryAllErrorResponse {
-  message: string
-  status: number
-  timestamp: string
-  description: string
-}
-
 export interface NoticeQueryRequest {
   id: number
 }
 
-export interface NoticeQueryFileResponse {
+interface NoticeQueryFileResponse {
   fileName: string
   fileKey: string
 }

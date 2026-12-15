@@ -3,7 +3,7 @@ export { feedAnimalHistoryPath, feedRecordPath } from '@/entities/feed'
 export const feedListPath = '/feeds'
 
 /** 수정 화면이 저장 뒤 돌아갈 곳. */
-export type FeedEditOrigin = 'list' | 'record' | 'history'
+type FeedEditOrigin = 'list' | 'record' | 'history'
 
 /** 급여 화면 사이에 넘기는 이동 state. */
 export interface FeedNavState {

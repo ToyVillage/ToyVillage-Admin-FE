@@ -36,7 +36,7 @@ export interface ReservationAdminQueryAllItem {
   status: ReservationStatusLabel
 }
 
-export interface ReservationAdminQueryAllPage {
+interface ReservationAdminQueryAllPage {
   content: ReservationAdminQueryAllItem[]
   totalPages: number
 }
@@ -47,14 +47,6 @@ export interface ReservationAdminQueryAllResponse {
   doneVisitSite: number
   doneVisit: number
   reservationAdminQueryListObjectResponse: ReservationAdminQueryAllPage
-}
-
-// 공통 오류 응답.
-export interface ReservationAdminQueryAllErrorResponse {
-  message: string
-  status: number
-  timestamp: string
-  description: string
 }
 
 // 페이지가 소비하기 좋은 매핑 결과.

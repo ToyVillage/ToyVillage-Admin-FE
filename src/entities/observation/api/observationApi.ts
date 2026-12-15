@@ -29,7 +29,7 @@ interface AnimalObservationQueryResponse
   content: string
 }
 
-export interface AnimalObservationUpdateRequest {
+interface AnimalObservationUpdateRequest {
   /** 최대 100자 */
   title: string
   /** 최대 2000자 */
@@ -38,7 +38,7 @@ export interface AnimalObservationUpdateRequest {
   fileKeys: string[]
 }
 
-export interface ObservationListPage {
+interface ObservationListPage {
   items: ObservationListItem[]
   totalPages: number
   totalElements: number

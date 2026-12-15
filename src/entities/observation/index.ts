@@ -1,7 +1,6 @@
 export type {
   Observation,
   ObservationAttachment,
-  ObservationAttachmentInput,
   ObservationListItem,
   UpdateObservationInput,
 } from './model/types'
@@ -12,10 +11,6 @@ export {
   getObservation,
   getObservations,
   updateObservation,
-} from './api/observationApi'
-export type {
-  AnimalObservationUpdateRequest,
-  ObservationListPage,
 } from './api/observationApi'
 export { ObservationAttachmentCell } from './ui/ObservationAttachmentCell'
 export { ObservationTable } from './ui/ObservationTable'

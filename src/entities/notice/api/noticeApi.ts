@@ -28,7 +28,7 @@ interface NoticeQueryAllRuntimeResponse {
   totalPageSize: number
 }
 
-export interface NoticePage {
+interface NoticePage {
   notices: NoticeListItem[]
   totalPageSize: number
 }
@@ -91,9 +91,7 @@ export async function deleteNotice({
 }
 
 // NOTICE_QUERY_ALL — page 는 1부터 시작한다(2026-09-17 사용자 결정).
-export async function getNotices(
-  params: NoticeQueryAllRequest,
-): Promise<NoticePage> {
+async function getNotices(params: NoticeQueryAllRequest): Promise<NoticePage> {
   const { data } = await api.get<unknown>('/notice', { params })
 
   if (!isNoticeQueryAllResponse(data)) {

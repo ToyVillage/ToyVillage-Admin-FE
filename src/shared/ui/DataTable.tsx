@@ -28,7 +28,7 @@ export interface DataTableRow {
 
 // 셀 표현 변형. pill=분류 배지, title=제목(24), date=날짜(22 muted), text=본문(24 strong),
 // action=행 액션(텍스트 래퍼 없이 그대로 두고 행 클릭을 가로챈다).
-export type DataTableCellVariant = 'pill' | 'title' | 'date' | 'text' | 'action'
+type DataTableCellVariant = 'pill' | 'title' | 'date' | 'text' | 'action'
 
 type ThemeColorKey = keyof AppTheme['colors']
 
@@ -91,7 +91,7 @@ export interface DataTableSearch {
 // notice/resource 기존 정렬값. 정렬 옵션 미지정 시 최신순/오래된순으로 기본 렌더.
 export type DataTableSortValue = 'newest' | 'oldest'
 
-export interface DataTableSortOption {
+interface DataTableSortOption {
   value: string
   label: string
 }
@@ -106,7 +106,7 @@ export interface DataTableSort {
 
 // 행 다중 선택(체크박스 컬럼). 지정 시 헤더와 각 행 앞에 체크박스가 붙는다.
 // 헤더 체크박스는 현재 표시된 행 전체를 선택/해제한다.
-export interface DataTableSelection {
+interface DataTableSelection {
   selectedIds: string[]
   onToggle: (id: string) => void
   onToggleAll: () => void

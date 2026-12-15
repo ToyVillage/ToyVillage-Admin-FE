@@ -5,7 +5,7 @@ export interface FeedUpdateInput extends FeedLogUpdateRequest {
   feedLogId: number
 }
 
-export interface FeedDeleteInput {
+interface FeedDeleteInput {
   feedLogId: number
 }
 

@@ -7,7 +7,7 @@ export interface ReservationEmployeeQueryRequest {
 }
 
 // 배정됨/배정가능 두 그룹(EMPLOYEE 권한 계정, 이름 오름차순).
-export interface ReservationEmployeeGroups {
+interface ReservationEmployeeGroups {
   assigned: Staff[]
   assignable: Staff[]
 }

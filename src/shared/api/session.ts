@@ -12,7 +12,7 @@ export const accessTokenStorageKey = 'accessToken'
 export const refreshTokenStorageKey = 'refreshToken'
 export const sessionUserStorageKey = 'toyvillage.session.user'
 
-export interface AppSession extends AppSessionUser {
+interface AppSession extends AppSessionUser {
   accessToken: string
   refreshToken: string
 }

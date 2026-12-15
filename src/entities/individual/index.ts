@@ -14,11 +14,9 @@ export {
   createIndividual,
   deleteIndividual,
   getIndividual,
-  getIndividualSpeciesId,
   getIndividuals,
   updateIndividual,
 } from './api/individualApi'
-export type { IndividualListPage } from './api/individualApi'
 export { IndividualSexBadge } from './ui/IndividualSexBadge'
 export { IndividualProfileCard } from './ui/IndividualProfileCard'
 export { IndividualTable } from './ui/IndividualTable'

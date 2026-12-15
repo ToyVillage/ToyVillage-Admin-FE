@@ -1,7 +1,7 @@
 import { api } from '@/shared/api/axios'
 import type { ReservationDetail, ReservationStatus } from '../model/types'
 
-export interface ReservationQueryRequest {
+interface ReservationQueryRequest {
   id: number
 }
 
@@ -125,13 +125,4 @@ function isReservationAdminQueryResponse(
   value: unknown,
 ): value is ReservationAdminQueryRuntimeItem {
   return typeof value === 'object' && value !== null
-}
-
-export function isReservationNotFoundError(error: unknown): boolean {
-  if (typeof error !== 'object' || error === null) return false
-
-  const response = (error as { response?: unknown }).response
-  if (typeof response !== 'object' || response === null) return false
-
-  return (response as { status?: unknown }).status === 404
 }

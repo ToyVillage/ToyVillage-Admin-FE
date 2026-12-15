@@ -12,8 +12,8 @@ import type {
   TeamUpdateRequest,
 } from './types'
 
-export const teamPath = '/team'
-export const joinTeamPath = '/join-team'
+const teamPath = '/team'
+const joinTeamPath = '/join-team'
 
 export async function getTeamTree(): Promise<TeamTree> {
   const { data } = await api.get<unknown>('/team/tree')

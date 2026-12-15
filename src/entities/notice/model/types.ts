@@ -22,13 +22,6 @@ export interface NoticeAttachmentFile {
 
 export type NoticeListItem = Pick<Notice, 'id' | 'teams' | 'title' | 'date'>
 
-export interface CreateNoticeInput {
-  /** 팀 조회 API 팀 id 목록. 전체 공개는 빈 배열 */
-  teamIds: number[]
-  title: string
-  content: string
-}
-
 export interface UpdateNoticeInput {
   teamIds: number[]
   title: string

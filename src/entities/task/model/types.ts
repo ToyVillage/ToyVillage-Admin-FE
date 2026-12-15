@@ -23,7 +23,7 @@ export const taskReportStatuses = [
 export type TaskReportStatus = (typeof taskReportStatuses)[number]
 
 /** 업무 상세의 담당자별 보고 현황 한 줄. 담당자 전원이 들어오며 미제출도 한 줄이다. */
-export interface TaskAssigneeReport {
+interface TaskAssigneeReport {
   /** 업무보고 id. 미제출이면 null 이다. */
   reportId: string | null
   assigneeId: number
@@ -42,7 +42,7 @@ export interface TaskProgressCounts {
   missing: number
 }
 
-export interface TaskAttachmentFile {
+interface TaskAttachmentFile {
   fileName: string
   fileKey: string
 }
