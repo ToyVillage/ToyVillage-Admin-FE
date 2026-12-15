@@ -1,3 +1,4 @@
+import { pad } from '@/shared/lib'
 import type { DashboardCloseSchedule } from './types'
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -99,8 +100,4 @@ export function formatRecentDate(isoDateTime: string, now: Date): string {
 function formatMonthDay(isoDay: string): string {
   const [, month, day] = isoDay.split('-')
   return `${Number(month)}월 ${Number(day)}일`
-}
-
-function pad(value: number): string {
-  return String(value).padStart(2, '0')
 }

@@ -1,4 +1,5 @@
 import { api } from '@/shared/api/axios'
+import { isRecord } from '@/shared/lib'
 import type {
   AppAdminEmployeeCreateRequest,
   AppAdminEmployeeCreateResponse,
@@ -35,8 +36,4 @@ function isMessageResponse(
   value: unknown,
 ): value is AppAdminEmployeeCreateResponse {
   return isRecord(value) && typeof value.message === 'string'
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null
 }

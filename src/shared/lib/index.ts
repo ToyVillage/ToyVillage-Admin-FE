@@ -5,6 +5,7 @@ export {
   daysInMonth,
   formatIsoDate,
   formatIsoDateWithWeekday,
+  pad,
   shiftIsoDate,
   toIsoDate,
   todayCalendarDate,
@@ -16,3 +17,5 @@ export {
   setAnalyticsUserProperties,
   trackPageView,
 } from './analytics'
+export { isDateKey } from './isDateKey'
+export { isRecord } from './isRecord'
