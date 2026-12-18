@@ -4,7 +4,7 @@ import { dropIn, dropOut, motionDuration, motionEasing } from './motion'
 import { useExitAnimation } from './useExitAnimation'
 import kebabIcon from './assets/kebab.svg'
 
-export interface KebabMenuItem {
+interface KebabMenuItem {
   label: string
   onSelect: () => void
   // danger = Figma 의 빨간 `삭제` 항목.
@@ -15,7 +15,7 @@ export interface KebabMenuItem {
  * `container-top` — 가장 가까운 positioned 조상(표의 행)의 오른쪽 위 모서리에 붙는다(업무일지 표).
  * `below-trigger` — 트리거 하단 8px 아래, 가장 가까운 positioned 조상의 오른쪽 끝에 맞춘다(개체관리 케밥).
  */
-export type KebabMenuPlacement = 'container-top' | 'below-trigger'
+type KebabMenuPlacement = 'container-top' | 'below-trigger'
 
 interface KebabMenuProps {
   open: boolean

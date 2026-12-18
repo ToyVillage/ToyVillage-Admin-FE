@@ -82,13 +82,6 @@ export interface TaskQueryResponse {
   progress: TaskQueryProgressResponse
 }
 
-export interface TaskQueryErrorResponse {
-  message: string
-  status: number
-  timestamp: string
-  description: string
-}
-
 export interface TaskCreateRequest {
   title: string
   content: string

@@ -7,7 +7,7 @@ import { Skeleton } from './Skeleton'
 
 type ThemeColorKey = keyof AppTheme['colors']
 
-export interface TableSkeletonColumn {
+interface TableSkeletonColumn {
   /** 열 폭(px). 생략하면 남은 폭을 채운다. */
   width?: number
   /** 헤더 라벨. 조회 중에도 실제 글자로 보인다. */

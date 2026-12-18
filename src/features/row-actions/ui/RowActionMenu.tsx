@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import styled from '@emotion/styled'
 
-export interface RowActionMenuItem {
+interface RowActionMenuItem {
   /** 항목 식별자 */
   key: string
   label: ReactNode

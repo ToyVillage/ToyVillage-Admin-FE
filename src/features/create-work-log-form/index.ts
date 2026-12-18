@@ -5,17 +5,11 @@ export { WorkLogFormWizard } from './ui/WorkLogFormWizard'
 export {
   appendZones,
   buildAutoZoneLabels,
-  createDraftOption,
   createDraftQuestion,
   createEmptyDraft,
-  createZone,
-  formNameErrorMessage,
   hasDraftErrors,
   hasOptions,
   isDraftDirty,
   isDraftTouched,
-  isQuestionInvalid,
-  maxAutoZoneCount,
-  questionErrorMessage,
   validateDraft,
 } from './model/draft'

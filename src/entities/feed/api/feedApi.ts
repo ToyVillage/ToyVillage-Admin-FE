@@ -1,5 +1,6 @@
 import { isAxiosError } from 'axios'
 import { api } from '@/shared/api/axios'
+import { pad } from '@/shared/lib'
 import type {
   FeedHistoryRecord,
   FeedRecord,
@@ -188,10 +189,6 @@ function toEpoch(feedDateTime: string): number {
 
 function hasUtcOffset(value: string): boolean {
   return /(?:Z|[+-]\d{2}:?\d{2})$/.test(value)
-}
-
-function pad(value: number): string {
-  return String(value).padStart(2, '0')
 }
 
 function assertIsoDate(date: string): void {

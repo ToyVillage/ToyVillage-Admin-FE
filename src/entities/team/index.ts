@@ -12,20 +12,15 @@ export {
   getTeams,
   getTeamTree,
   joinTeam,
-  joinTeamPath,
   quitTeam,
-  teamPath,
   updateTeam,
 } from './api/teamApi'
 export { teamQueryKeys, teamTreeQueryOptions } from './model/queryKeys'
 export type {
   TeamCreateRequest,
-  TeamErrorResponse,
   TeamJoinRequest,
-  TeamMemberQueryResponse,
   TeamMemberQueryResponseItem,
   TeamMessageResponse,
-  TeamQueryAllResponse,
   TeamQueryAllResponseItem,
   TeamQueryTreeErrorResponse,
   TeamQueryTreeGroupResponse,

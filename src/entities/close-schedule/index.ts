@@ -1,13 +1,4 @@
 export {
-  closeScheduleStorageKey,
-  createMockCloseSchedule,
-  deleteMockCloseSchedule,
-  getMockCloseSchedule,
-  getMockCloseSchedules,
-  mockCloseSchedules,
-  updateMockCloseSchedule,
-} from './model/mock'
-export {
   createCloseSchedule,
   deleteCloseSchedule,
   getCloseSchedules,
@@ -24,10 +15,7 @@ export type {
   CloseDateQueryAllErrorResponse,
   CloseDateQueryAllResponse,
   CloseDateQueryAllResponseItem,
-  CloseDateQueryByDateErrorResponse,
   CloseDateQueryByDateRequest,
-  CloseDateQueryByDateResponse,
-  CloseDateQueryByDateResponseItem,
   CloseDateUpdateErrorResponse,
   CloseDateUpdateRequest,
   CloseDateUpdateResponse,

@@ -34,7 +34,7 @@ export const exportPeriodPresetOptions: {
   { value: 'custom', label: '직접 선택' },
 ]
 
-export function todayIsoDate(): string {
+function todayIsoDate(): string {
   return toIsoDate(todayCalendarDate())
 }
 

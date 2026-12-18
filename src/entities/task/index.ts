@@ -1,7 +1,6 @@
 export type {
   Task,
   TaskAssignee,
-  TaskAttachmentFile,
   TaskListItem,
   TaskPriority,
   TaskStatus,
@@ -28,7 +27,6 @@ export type {
   TaskQueryAllResponse,
   TaskQueryAllResponseItem,
   TaskQueryAssigneeResponse,
-  TaskQueryErrorResponse,
   TaskQueryFileResponse,
   TaskQueryProgressResponse,
   TaskQueryReportResponse,

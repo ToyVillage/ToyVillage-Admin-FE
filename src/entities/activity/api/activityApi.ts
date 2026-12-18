@@ -1,4 +1,5 @@
 import { api } from '@/shared/api/axios'
+import { isRecord } from '@/shared/lib'
 import type {
   FloorFiveFeedActivity,
   FloorFourFeedActivity,
@@ -192,8 +193,4 @@ function isDateTime(value: unknown): value is string {
 
 function isFeedUnit(value: unknown): value is FeedUnitCode {
   return value === 'GML' || value === 'KGL'
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null
 }

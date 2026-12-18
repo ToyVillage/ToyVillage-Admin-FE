@@ -22,7 +22,7 @@ export interface ReservationCreateRequest {
   appAdminIds?: number[]
 }
 
-export interface ReservationCreateResponse {
+interface ReservationCreateResponse {
   message: string
 }
 

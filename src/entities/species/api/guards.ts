@@ -5,12 +5,11 @@ import {
   type TaxonGroup,
 } from '../model/types'
 import type { AnimalKindImageResponse, AnimalMessageResponse } from './types'
+import { isRecord } from '@/shared/lib'
 
 // 개체관리 API(종·개체·관찰)가 함께 쓰는 응답 검사.
 
-export function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null
-}
+export { isRecord }
 
 export function isFileResponse(
   value: unknown,

@@ -27,17 +27,9 @@ export type {
 export { deleteDocument } from './api/deleteDocument'
 export type { DeleteDocumentResponse } from './api/deleteDocument'
 export {
-  mockResources,
   fileTypeTabs,
   tabToFileType,
   fileTypeLabel,
   resourceCategories,
-  resourceStorageKey,
-  deletedResourceStorageKey,
-  getMockResources,
-  getMockResource,
-  createMockResource,
-  updateMockResource,
-  deleteMockResource,
 } from './model/mock'
 export { ResourceTable } from './ui/ResourceTable'

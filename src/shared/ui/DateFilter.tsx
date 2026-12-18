@@ -3,6 +3,7 @@ import {
   calendarYearSpan,
   clampCalendarDate,
   daysInMonth,
+  pad,
   todayCalendarDate,
   type CalendarDate,
 } from '../lib/calendarDate'
@@ -83,10 +84,6 @@ function buildOptions(
     value: String(value),
     label: toLabel(value),
   }))
-}
-
-function pad(value: number): string {
-  return String(value).padStart(2, '0')
 }
 
 const Filter = styled.div`

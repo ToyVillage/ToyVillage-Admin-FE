@@ -59,6 +59,6 @@ export function formatIsoDateWithWeekday(isoDate: string): string {
   return `${year}. ${pad(month)}. ${pad(day)} (${weekday})`
 }
 
-function pad(value: number): string {
+export function pad(value: number): string {
   return String(value).padStart(2, '0')
 }

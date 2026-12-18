@@ -2,7 +2,7 @@ import { useId, type ReactNode } from 'react'
 import styled from '@emotion/styled'
 import { FormFieldLabel } from './FormFieldLabel'
 
-export interface PillRadioOption {
+interface PillRadioOption {
   value: string
   label: string
   /** 라벨 앞 장식 기호(예: 성별 `♀`). 보조기기에는 숨기고 선택 시 흰색으로 바뀐다. */

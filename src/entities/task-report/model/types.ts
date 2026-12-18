@@ -33,7 +33,7 @@ export interface TaskReport {
   attachmentFiles: TaskReportAttachmentFile[]
 }
 
-export interface TaskReportAttachmentFile {
+interface TaskReportAttachmentFile {
   fileName: string
   fileKey: string
 }

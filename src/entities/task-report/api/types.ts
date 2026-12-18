@@ -32,13 +32,6 @@ export interface TaskReportQueryAllResponse {
   resubmitCount: number
 }
 
-export interface TaskReportQueryAllErrorResponse {
-  message: string
-  status: number
-  timestamp: string
-  description: string
-}
-
 export interface TaskReportQueryRequest {
   id: number
 }
@@ -63,26 +56,12 @@ export interface TaskReportQueryResponse {
   rejectionReason: string | null
 }
 
-export interface TaskReportQueryErrorResponse {
-  message: string
-  status: number
-  timestamp: string
-  description: string
-}
-
 export interface TaskReportApproveRequest {
   id: number
 }
 
 export interface TaskReportApproveResponse {
   message: string
-}
-
-export interface TaskReportApproveErrorResponse {
-  message: string
-  status: number
-  timestamp: string
-  description: string
 }
 
 export interface TaskReportRejectRequest {
@@ -92,11 +71,4 @@ export interface TaskReportRejectRequest {
 
 export interface TaskReportRejectResponse {
   message: string
-}
-
-export interface TaskReportRejectErrorResponse {
-  message: string
-  status: number
-  timestamp: string
-  description: string
 }

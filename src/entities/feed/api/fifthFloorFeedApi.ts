@@ -1,4 +1,5 @@
 import { api } from '@/shared/api/axios'
+import { isRecord } from '@/shared/lib'
 import type {
   FeedHistoryRecord,
   FeedRecord,
@@ -169,10 +170,6 @@ function assertPositiveId(id: number): void {
   if (!Number.isSafeInteger(id) || id <= 0) {
     throw new Error('5층 급여 id 가 올바르지 않습니다.')
   }
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null
 }
 
 function isUnit(value: unknown): boolean {

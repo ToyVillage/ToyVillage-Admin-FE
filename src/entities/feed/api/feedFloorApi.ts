@@ -51,7 +51,7 @@ export function deleteFloorFeed(
     : deleteFifthFloorFeed({ feedLogId })
 }
 
-export interface FloorFeedUpdateInput {
+interface FloorFeedUpdateInput {
   feed: FeedRecordDetail
   feedType: string
   feedAmount: number

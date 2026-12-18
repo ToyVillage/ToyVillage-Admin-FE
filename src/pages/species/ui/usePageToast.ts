@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import type { ToastVariant } from '@/shared/ui'
 
-export type PageToastKey =
+type PageToastKey =
   | 'create-success'
   | 'delete-success'
   | 'delete-error'

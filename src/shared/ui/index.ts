@@ -2,13 +2,10 @@ export { DataTable } from './DataTable'
 export type {
   DataTableRow,
   DataTableColumn,
-  DataTableCellVariant,
   DataTableAppearance,
   DataTableSearch,
   DataTableSort,
-  DataTableSortOption,
   DataTableSortValue,
-  DataTableSelection,
   DataTablePagination,
 } from './DataTable'
 export { SearchBar } from './SearchBar'
@@ -42,7 +39,6 @@ export { useFocusFrame } from './useFocusFrame'
 export { trapTab } from './trapTab'
 export { FormFieldLabel } from './FormFieldLabel'
 export { PillRadioGroup } from './PillRadioGroup'
-export type { PillRadioOption } from './PillRadioGroup'
 export { RemoveIconButton } from './RemoveIconButton'
 export { ToggleSwitch } from './ToggleSwitch'
 export { DateField } from './DateField'
@@ -58,7 +54,6 @@ export { LoadErrorCard } from './LoadErrorCard'
 export { SelectMenu } from './SelectMenu'
 export type { SelectMenuOption } from './SelectMenu'
 export { KebabMenu } from './KebabMenu'
-export type { KebabMenuItem, KebabMenuPlacement } from './KebabMenu'
 export { TruncatedText } from './TruncatedText'
 export { Toast } from './Toast'
 export type { ToastVariant } from './Toast'
@@ -67,7 +62,6 @@ export { Skeleton } from './Skeleton'
 export { SkeletonStatus } from './SkeletonStatus'
 export { PaginationSkeleton } from './PaginationSkeleton'
 export { TableSkeleton } from './TableSkeleton'
-export type { TableSkeletonColumn } from './TableSkeleton'
 export { SkeletonCard } from './SkeletonCard'
 export { FieldSkeleton } from './FieldSkeleton'
 export { AttachmentChipsSkeleton } from './AttachmentChipsSkeleton'

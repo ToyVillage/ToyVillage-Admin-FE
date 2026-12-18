@@ -1,10 +1,4 @@
 export {
-  getDefaultOperatingHours,
-  getMockOperatingHours,
-  operatingHoursStorageKey,
-  updateMockOperatingHours,
-} from './model/mock'
-export {
   createOperatingHours,
   getOperatingHoursByDate,
   updateOperatingHours,
@@ -13,7 +7,6 @@ export {
 export type {
   OpenTimeCreateRequest,
   OpenTimeCreateResponse,
-  OpenTimeQueryByDateErrorResponse,
   OpenTimeQueryByDateRequest,
   OpenTimeQueryByDateResponse,
   OpenTimeQueryByDateResponseItem,

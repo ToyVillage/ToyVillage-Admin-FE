@@ -1,6 +1,6 @@
 import { api } from '@/shared/api/axios'
 
-export interface ReservationDeleteResponse {
+interface ReservationDeleteResponse {
   message: string
 }
 

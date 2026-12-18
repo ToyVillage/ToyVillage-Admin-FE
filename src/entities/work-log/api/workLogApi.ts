@@ -38,7 +38,7 @@ export interface WorkLogListPage {
   totalElements: number
 }
 
-export interface WorkLogFormListPage {
+interface WorkLogFormListPage {
   items: WorkLogForm[]
   totalPages: number
   totalElements: number
@@ -312,7 +312,7 @@ export function isDuplicateFormNameError(error: unknown): boolean {
   return isAxiosError(error) && error.response?.status === 409
 }
 
-export function toTemplateCreateRequest(
+function toTemplateCreateRequest(
   draft: WorkLogFormDraft,
 ): WorkLogTemplateCreateRequest {
   const templateTitle = draft.name.trim()

@@ -6,16 +6,6 @@ export interface AppAdminEmployeeQueryAllResponseItem {
   position?: string | null
 }
 
-export type AppAdminEmployeeQueryAllResponse =
-  AppAdminEmployeeQueryAllResponseItem[]
-
-export interface AppAdminEmployeeQueryAllErrorResponse {
-  message: string
-  status: number
-  timestamp: string
-  description: string
-}
-
 /** 앱 관리자 권한. 직원 목록에는 `MIDDLE_ADMIN`·`EMPLOYEE` 만 온다. */
 export type AppAdminEmployeeRole = 'APP_ADMIN' | 'MIDDLE_ADMIN' | 'EMPLOYEE'
 
