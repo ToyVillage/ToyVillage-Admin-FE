@@ -12,7 +12,7 @@ React + TypeScript + Vite + Emotion + TanStack Query + Zustand + React Router, F
 - 계약/규칙: `harness/publishing/design-rules.md`, `harness/publishing/design-input-contract.md`, `harness/no-progress.md`
 - 입력: `harness/publishing/specs/<feature>.spec.md` (템플릿: `harness/publishing/templates/behavioral-spec.md`)
 - 스크립트: `scripts/map-tokens.mjs`(의미 토큰/direct CSS 값 분리, 읽기전용), `check-style-policy.mjs`(구현값 토큰화 차단), `verify.mjs`, `gate-check.mjs`(승인 게이트), `loop-guard.mjs`(N=3+무진전), `run-scenarios.mjs`(= `verify:e2e`), `approve.mjs`(승인/freeze)
-- 명령: `yarn harness:map-tokens <f>`, `yarn harness:approve <f> --scenarios S1,S2`(개발자가 직접, 승인자는 git user.name), `yarn harness:gate <f>`, `yarn verify`, `yarn verify:e2e <f>`
+- 명령: `yarn harness:map-tokens <f>`, `yarn harness:approve <f> --scenarios S1,S2`(승인)와 `yarn harness:approve <f> --freeze`(테스트 동결)는 개발자가 직접(승인자는 git user.name), `yarn harness:gate <f>`(구현 진입 전에는 `--stage implement`를 붙여 동결까지 확인), `yarn verify`, `yarn verify:e2e <f>`
 - 승인 기록: `harness/publishing/approvals/<f>.approved.json` + `.scenario-draft.md` (**커밋됨** → clone/CI 재현). 승인 후 시나리오/e2e 변경 시 해시 불일치로 게이트 STOP.
 - 승인 게이트는 퍼블리싱과 e2e 명령 진입 시 스크립트가 검사한다. 현재 package.json에는 hook 설치 명령이 없다.
 
@@ -22,10 +22,10 @@ React + TypeScript + Vite + Emotion + TanStack Query + Zustand + React Router, F
 yarn install
 yarn e2e:setup        # Playwright chromium 설치
 yarn verify           # lint/typecheck/style-policy/build
-yarn verify:e2e notice-list   # 게이트 → dev 서버 → 기능 테스트
+yarn verify:e2e notice-list   # 게이트 → dev 서버 → 기능 테스트 → 스크린샷 비교(기준 이미지가 있을 때)
 ```
 
-흐름: Figma 추출 ‖ 시나리오 초안 → 🚦개발자 중간 승인 게이트 → 퍼블리싱 → verify 인너루프 → (조건부)Playwright → 가드레일 → 육안 확인.
+흐름: Figma 추출 ‖ 시나리오 초안 → 🚦개발자 승인 → 테스트 작성(테스트 담당) → 🚦개발자 동결 → 구현(구현 담당) → 정적 검증 → 기능 e2e + Figma 스크린샷 비교 → 개발자 최종 확인.
 참고: 이 저장소 Figma는 Variables 미노출 → 토큰은 raw 수집 후 개발자가 명명(`harness/publishing/design-input-contract.md`).
 
 레퍼런스 슬라이스: `notice-list` (공지 목록) — `src/pages/notice`, `tests/e2e/notice-list.spec.ts`.
@@ -33,6 +33,8 @@ yarn verify:e2e notice-list   # 게이트 → dev 서버 → 기능 테스트
 ## API Harness (Notion Contract → Frontend)
 
 API ID로 Notion 명세를 조회해 Contract를 만든 뒤 개발자 승인 후에만 프론트엔드 연동을 구현한다. 명세 누락이나 데이터베이스/상세 페이지 불일치는 추측하지 않고 STOP한다.
+
+흐름: Notion·Swagger 조회 → Contract·구현 계획·시나리오 → 🚦개발자 승인 → 구현 → 정적 검증 → 🚦테스트 동결 → Mock 기능 테스트 → (승인된 경우) staging 테스트 → 결과 보고.
 
 - 실행 절차: `harness/api/RUNBOOK.md`
 - 입력: `harness/api/specs/<feature>.spec.md`
