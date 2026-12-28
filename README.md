@@ -26,6 +26,7 @@ yarn verify:e2e notice-list   # 게이트 → dev 서버 → 기능 테스트 �
 ```
 
 흐름: Figma 추출 ‖ 시나리오 초안 → 🚦개발자 승인 → 테스트 작성(테스트 담당) → 🚦개발자 동결 → 구현(구현 담당) → 정적 검증 → 기능 e2e + Figma 스크린샷 비교 → 개발자 최종 확인.
+정적 기능(`requires_functional_test: false`)이고 기준 이미지와 e2e 파일이 없으면 테스트 작성과 동결은 건너뛴다.
 참고: 이 저장소 Figma는 Variables 미노출 → 토큰은 raw 수집 후 개발자가 명명(`harness/publishing/design-input-contract.md`).
 
 레퍼런스 슬라이스: `notice-list` (공지 목록) — `src/pages/notice`, `tests/e2e/notice-list.spec.ts`.
