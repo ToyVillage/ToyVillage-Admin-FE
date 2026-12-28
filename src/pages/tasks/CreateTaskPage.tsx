@@ -1,40 +1,20 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback } from 'react'
 import styled from '@emotion/styled'
-import { useBeforeUnload, useBlocker, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { TaskForm } from '@/features/create-task'
+import { useFormLeaveGuard } from '@/shared/lib'
 import { LeaveConfirmationDialog } from '@/shared/ui'
 import { TaskBackLink } from './ui/TaskBackLink'
 
 export function CreateTaskPage() {
   const navigate = useNavigate()
-  const allowNavigationRef = useRef(false)
-  const [isDirty, setIsDirty] = useState(false)
-  const blocker = useBlocker(
-    useCallback(
-      ({ currentLocation, nextLocation }) =>
-        !allowNavigationRef.current &&
-        isDirty &&
-        currentLocation.pathname !== nextLocation.pathname,
-      [isDirty],
-    ),
-  )
-
-  useBeforeUnload(
-    useCallback(
-      (event) => {
-        if (!isDirty || allowNavigationRef.current) return
-        event.preventDefault()
-        event.returnValue = ''
-      },
-      [isDirty],
-    ),
-  )
+  const { blocker, setIsDirty, allowNavigation } = useFormLeaveGuard()
 
   // 생성 성공으로 목록에 돌아오면 목록이 `데이터 생성에 성공했습니다` 토스트를 띄운다.
   const handleCompleted = useCallback(() => {
-    allowNavigationRef.current = true
+    allowNavigation()
     navigate('/tasks', { state: { toast: 'create-success' } })
-  }, [navigate])
+  }, [allowNavigation, navigate])
 
   return (
     <Page>

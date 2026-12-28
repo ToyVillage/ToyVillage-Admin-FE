@@ -11,6 +11,7 @@ export {
   todayCalendarDate,
 } from './calendarDate'
 export { readIsoDateParam, readPageParam, toCalendarDate } from './listParams'
+export { useFormLeaveGuard } from './useFormLeaveGuard'
 export { useListSearchParams } from './useListSearchParams'
 export {
   initAnalytics,

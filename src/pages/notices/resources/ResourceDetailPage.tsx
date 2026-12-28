@@ -1,14 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect } from 'react'
 import styled from '@emotion/styled'
 import { useQuery } from '@tanstack/react-query'
-import {
-  useBeforeUnload,
-  useBlocker,
-  useLocation,
-  useNavigate,
-  useParams,
-} from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { getDocument } from '@/entities/resource'
+import { useFormLeaveGuard } from '@/shared/lib'
 import { LeaveConfirmationDialog } from '@/shared/ui'
 import {
   ResourceForm,
@@ -25,8 +20,7 @@ export function ResourceDetailPage() {
   // 목록에서 넘어왔다면 그때의 조회 조건으로 돌아간다.
   const listState = location.state as { listSearch?: string } | null
   const listPath = `/notices/resources${listState?.listSearch ?? ''}`
-  const allowNavigationRef = useRef(false)
-  const [isDirty, setIsDirty] = useState(false)
+  const { blocker, setIsDirty, allowNavigation } = useFormLeaveGuard()
 
   // 상세 진입 시 페이지 상단으로 스크롤한다.
   useEffect(() => {
@@ -48,37 +42,17 @@ export function ResourceDetailPage() {
   // 목록으로 되돌려 보낸다. (이탈 차단은 우회한다.)
   useEffect(() => {
     if (!isError) return
-    allowNavigationRef.current = true
+    allowNavigation()
     navigate(listPath, { replace: true })
-  }, [isError, listPath, navigate])
-  const blocker = useBlocker(
-    useCallback(
-      ({ currentLocation, nextLocation }) =>
-        !allowNavigationRef.current &&
-        isDirty &&
-        currentLocation.pathname !== nextLocation.pathname,
-      [isDirty],
-    ),
-  )
-
-  useBeforeUnload(
-    useCallback(
-      (event) => {
-        if (!isDirty || allowNavigationRef.current) return
-        event.preventDefault()
-        event.returnValue = ''
-      },
-      [isDirty],
-    ),
-  )
+  }, [allowNavigation, isError, listPath, navigate])
 
   // 목록이 결과 토스트를 띄운다(Figma `자료실 · 토스트` 311:12766).
   const handleCompleted = useCallback(
     (reason: ResourceFormCompletion) => {
-      allowNavigationRef.current = true
+      allowNavigation()
       navigate(listPath, { state: { toast: reason } })
     },
-    [listPath, navigate],
+    [allowNavigation, listPath, navigate],
   )
 
   // 조회 중에는 입력을 막기 위해 폼 대신 스켈레톤을 보인다. 조회 실패는 위 effect 가

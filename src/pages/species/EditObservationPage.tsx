@@ -10,9 +10,9 @@ import {
   speciesQueryKeys,
 } from '@/entities/species'
 import { ObservationForm } from '@/features/observation-form'
+import { useFormLeaveGuard } from '@/shared/lib'
 import { BackLink, LeaveConfirmationDialog } from '@/shared/ui'
 import { PageStatus } from './ui/PageStatus'
-import { useFormLeaveGuard } from './ui/useFormLeaveGuard'
 import { FormPageSkeleton } from './ui/FormPageSkeleton'
 
 // `/species/:speciesId/individuals/:individualId/observations/:observationId/edit` — 관찰 수정

@@ -8,10 +8,10 @@ import {
   speciesQueryKeys,
 } from '@/entities/species'
 import { IndividualForm } from '@/features/individual-form'
+import { useFormLeaveGuard } from '@/shared/lib'
 import { LeaveConfirmationDialog } from '@/shared/ui'
 import { FormPageLayout } from './ui/FormPageLayout'
 import { PageStatus } from './ui/PageStatus'
-import { useFormLeaveGuard } from './ui/useFormLeaveGuard'
 import { FormPageSkeleton } from './ui/FormPageSkeleton'
 
 // `/species/:speciesId/individuals/:individualId/edit` — 개체 수정.
