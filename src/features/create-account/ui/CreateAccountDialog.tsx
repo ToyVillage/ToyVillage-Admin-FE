@@ -1,9 +1,14 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
 import styled from '@emotion/styled'
-import { fadeIn, motionDuration, motionEasing, popIn } from '@/shared/ui'
+import {
+  fadeIn,
+  motionDuration,
+  motionEasing,
+  popIn,
+  trapTab,
+} from '@/shared/ui'
 import { isUsernameConflictError } from '../api/employeeApi'
-import { trapTab } from '../lib/trapTab'
 import type { CreateAccountInput, CreateAccountSubmit } from '../model/types'
 
 interface CreateAccountDialogProps {
