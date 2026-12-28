@@ -1,6 +1,7 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback } from 'react'
 import styled from '@emotion/styled'
-import { Link, useBeforeUnload, useBlocker, useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useFormLeaveGuard } from '@/shared/lib'
 import { LeaveConfirmationDialog } from '@/shared/ui'
 import {
   ResourceForm,
@@ -9,36 +10,15 @@ import {
 
 export function CreateResourcePage() {
   const navigate = useNavigate()
-  const allowNavigationRef = useRef(false)
-  const [isDirty, setIsDirty] = useState(false)
-  const blocker = useBlocker(
-    useCallback(
-      ({ currentLocation, nextLocation }) =>
-        !allowNavigationRef.current &&
-        isDirty &&
-        currentLocation.pathname !== nextLocation.pathname,
-      [isDirty],
-    ),
-  )
-
-  useBeforeUnload(
-    useCallback(
-      (event) => {
-        if (!isDirty || allowNavigationRef.current) return
-        event.preventDefault()
-        event.returnValue = ''
-      },
-      [isDirty],
-    ),
-  )
+  const { blocker, setIsDirty, allowNavigation } = useFormLeaveGuard()
 
   // 목록이 결과 토스트를 띄운다(Figma `자료실 · 토스트` 311:12766).
   const handleCompleted = useCallback(
     (reason: ResourceFormCompletion) => {
-      allowNavigationRef.current = true
+      allowNavigation()
       navigate('/notices/resources', { state: { toast: reason } })
     },
-    [navigate],
+    [allowNavigation, navigate],
   )
 
   return (

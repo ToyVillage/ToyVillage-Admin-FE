@@ -181,7 +181,7 @@ type DeleteFeed = (input: { feedLogId: number }) => Promise<void>
 - `EditFeedPage` (pages/feeds) — `/feeds/:id/edit`. 조회·이동·토스트 전달을 소유한다.
 - `FeedForm { feed, onCompleted, onDirtyChange }` (features/feed-form/ui) — 입력·검증·저장 mutation·변경 여부 알림
   (`ObservationForm` 과 같은 구조). `features/feed-form/model/validation.ts` 에 `validateFeedForm` / `parseFeedAmount` 를 둔다.
-- 이탈 보호는 `pages/feeds/ui/useFormLeaveGuard`(개체관리와 같은 훅), 조회 중 빈 폼은 `pages/feeds/ui/FeedEditSkeleton`.
+- 이탈 보호는 `shared/lib/useFormLeaveGuard`(개체관리와 같은 훅), 조회 중 빈 폼은 `pages/feeds/ui/FeedEditSkeleton`.
 - 재사용: `BackLink`, `FormFieldCard`, `KebabMenu`, `DeleteConfirmationDialog`, `Toast`, `LeaveConfirmationDialog`(shared/ui).
   새 shared 컴포넌트는 만들지 않는다.
 

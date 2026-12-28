@@ -1,15 +1,10 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback } from 'react'
 import styled from '@emotion/styled'
 import { useQuery } from '@tanstack/react-query'
-import {
-  Link,
-  useBeforeUnload,
-  useBlocker,
-  useNavigate,
-  useParams,
-} from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { getNotice, isNoticeNotFoundError } from '@/entities/notice'
 import { NoticeForm } from '@/features/create-notice'
+import { useFormLeaveGuard } from '@/shared/lib'
 import { BackLink as ListBackLink, LeaveConfirmationDialog } from '@/shared/ui'
 import { NoticeEditSkeleton } from './ui/NoticeEditSkeleton'
 
@@ -17,8 +12,7 @@ export function EditNoticePage() {
   const { id = '' } = useParams()
   const noticeId = parseNoticeId(id)
   const navigate = useNavigate()
-  const allowNavigationRef = useRef(false)
-  const [isDirty, setIsDirty] = useState(false)
+  const { blocker, setIsDirty, allowNavigation } = useFormLeaveGuard()
   const {
     data: notice,
     error,
@@ -35,31 +29,11 @@ export function EditNoticePage() {
     },
     enabled: noticeId !== null,
   })
-  const blocker = useBlocker(
-    useCallback(
-      ({ currentLocation, nextLocation }) =>
-        !allowNavigationRef.current &&
-        isDirty &&
-        currentLocation.pathname !== nextLocation.pathname,
-      [isDirty],
-    ),
-  )
-
-  useBeforeUnload(
-    useCallback(
-      (event) => {
-        if (!isDirty || allowNavigationRef.current) return
-        event.preventDefault()
-        event.returnValue = ''
-      },
-      [isDirty],
-    ),
-  )
 
   const handleCompleted = useCallback(() => {
-    allowNavigationRef.current = true
+    allowNavigation()
     navigate('/notices/list')
-  }, [navigate])
+  }, [allowNavigation, navigate])
 
   const isNotFound =
     noticeId === null || (isError && isNoticeNotFoundError(error))

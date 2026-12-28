@@ -7,10 +7,10 @@ import {
   speciesQueryKeys,
 } from '@/entities/species'
 import { IndividualForm } from '@/features/individual-form'
+import { useFormLeaveGuard } from '@/shared/lib'
 import { LeaveConfirmationDialog } from '@/shared/ui'
 import { FormPageLayout } from './ui/FormPageLayout'
 import { PageStatus } from './ui/PageStatus'
-import { useFormLeaveGuard } from './ui/useFormLeaveGuard'
 
 // `/species/:speciesId/individuals/create` — 개체 등록. 종 상세 개체 섹션 `개체 등록하기` 에서 들어온다.
 export function CreateIndividualPage() {

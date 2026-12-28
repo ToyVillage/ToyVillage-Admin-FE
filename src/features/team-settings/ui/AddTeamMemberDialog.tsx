@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import styled from '@emotion/styled'
 import type { TeamMember } from '@/entities/team'
-import { trapTab } from '../lib/trapTab'
+import { trapTab } from '@/shared/ui'
 
 interface AddTeamMemberDialogProps {
   teamName: string

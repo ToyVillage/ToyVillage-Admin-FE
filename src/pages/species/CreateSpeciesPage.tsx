@@ -1,9 +1,9 @@
 import { useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { SpeciesForm } from '@/features/species-form'
+import { useFormLeaveGuard } from '@/shared/lib'
 import { LeaveConfirmationDialog } from '@/shared/ui'
 import { FormPageLayout } from './ui/FormPageLayout'
-import { useFormLeaveGuard } from './ui/useFormLeaveGuard'
 
 // `/species/create` — 종 등록. 종 목록 CTA `종 등록하기` 에서 들어온다.
 export function CreateSpeciesPage() {

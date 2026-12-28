@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import styled from '@emotion/styled'
-import { trapTab } from '../lib/trapTab'
+import { trapTab } from '@/shared/ui'
 
 interface AddTeamDialogProps {
   onCancel: () => void

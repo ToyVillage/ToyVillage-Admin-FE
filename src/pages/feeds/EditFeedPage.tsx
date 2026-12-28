@@ -9,6 +9,7 @@ import {
   type FeedFloor,
 } from '@/entities/feed'
 import { FeedForm } from '@/features/feed-form'
+import { useFormLeaveGuard } from '@/shared/lib'
 import { BackLink, LeaveConfirmationDialog, LoadErrorCard } from '@/shared/ui'
 import { FeedEditSkeleton } from './ui/FeedEditSkeleton'
 import {
@@ -26,7 +27,6 @@ import {
   readFeedNavState,
   type FeedNavState,
 } from './ui/feedRoutes'
-import { useFormLeaveGuard } from './ui/useFormLeaveGuard'
 
 // `/feeds/:id/edit` — 4층 급여 기록 수정(Figma `feeding correction (4층)` 2429:24034).
 export function EditFeedPage() {

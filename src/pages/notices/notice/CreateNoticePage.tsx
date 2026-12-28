@@ -1,38 +1,18 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback } from 'react'
 import styled from '@emotion/styled'
-import { useBeforeUnload, useBlocker, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { NoticeForm } from '@/features/create-notice'
+import { useFormLeaveGuard } from '@/shared/lib'
 import { BackLink, LeaveConfirmationDialog } from '@/shared/ui'
 
 export function CreateNoticePage() {
   const navigate = useNavigate()
-  const allowNavigationRef = useRef(false)
-  const [isDirty, setIsDirty] = useState(false)
-  const blocker = useBlocker(
-    useCallback(
-      ({ currentLocation, nextLocation }) =>
-        !allowNavigationRef.current &&
-        isDirty &&
-        currentLocation.pathname !== nextLocation.pathname,
-      [isDirty],
-    ),
-  )
-
-  useBeforeUnload(
-    useCallback(
-      (event) => {
-        if (!isDirty || allowNavigationRef.current) return
-        event.preventDefault()
-        event.returnValue = ''
-      },
-      [isDirty],
-    ),
-  )
+  const { blocker, setIsDirty, allowNavigation } = useFormLeaveGuard()
 
   const handleCreated = useCallback(() => {
-    allowNavigationRef.current = true
+    allowNavigation()
     navigate('/notices/list')
-  }, [navigate])
+  }, [allowNavigation, navigate])
 
   return (
     <Page>

@@ -7,10 +7,10 @@ import {
   speciesQueryKeys,
 } from '@/entities/species'
 import { SpeciesForm } from '@/features/species-form'
+import { useFormLeaveGuard } from '@/shared/lib'
 import { LeaveConfirmationDialog } from '@/shared/ui'
 import { FormPageLayout } from './ui/FormPageLayout'
 import { PageStatus } from './ui/PageStatus'
-import { useFormLeaveGuard } from './ui/useFormLeaveGuard'
 import { FormPageSkeleton } from './ui/FormPageSkeleton'
 
 // `/species/:speciesId/edit` — 종 수정. 종 목록 행·종 상세 카드 케밥 `수정` 에서 들어온다.

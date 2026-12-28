@@ -1,15 +1,10 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback } from 'react'
 import styled from '@emotion/styled'
 import { useQuery } from '@tanstack/react-query'
-import {
-  Link,
-  useBeforeUnload,
-  useBlocker,
-  useNavigate,
-  useParams,
-} from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { getTask } from '@/entities/task'
 import { TaskForm } from '@/features/create-task'
+import { useFormLeaveGuard } from '@/shared/lib'
 import { LeaveConfirmationDialog } from '@/shared/ui'
 import { TaskBackLink } from './ui/TaskBackLink'
 
@@ -17,28 +12,7 @@ import { TaskBackLink } from './ui/TaskBackLink'
 export function EditTaskPage() {
   const { id = '' } = useParams()
   const navigate = useNavigate()
-  const allowNavigationRef = useRef(false)
-  const [isDirty, setIsDirty] = useState(false)
-  const blocker = useBlocker(
-    useCallback(
-      ({ currentLocation, nextLocation }) =>
-        !allowNavigationRef.current &&
-        isDirty &&
-        currentLocation.pathname !== nextLocation.pathname,
-      [isDirty],
-    ),
-  )
-
-  useBeforeUnload(
-    useCallback(
-      (event) => {
-        if (!isDirty || allowNavigationRef.current) return
-        event.preventDefault()
-        event.returnValue = ''
-      },
-      [isDirty],
-    ),
-  )
+  const { blocker, setIsDirty, allowNavigation } = useFormLeaveGuard()
 
   const {
     data: task,
@@ -52,9 +26,9 @@ export function EditTaskPage() {
 
   // 저장 결과는 상세 화면에서 확인한다(spec 결정 사항 — 별도 토스트 없음).
   const handleCompleted = useCallback(() => {
-    allowNavigationRef.current = true
+    allowNavigation()
     navigate(`/tasks/${id}`)
-  }, [id, navigate])
+  }, [allowNavigation, id, navigate])
 
   if (isPending) {
     return (
